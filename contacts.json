@@ -1,0 +1,29 @@
+{
+  "Nafis": {
+    "phone": "+8801712345678",
+    "whatsapp": "+8801712345678",
+    "messenger": "100001234567890",
+    "instagram": "nafis.handle"
+  },
+  "Sara": {
+    "phone": "+8801823456789",
+    "whatsapp": "+8801823456789",
+    "messenger": "100009876543210",
+    "instagram": "sara_official"
+  },
+  "Ahmed": {
+    "phone": "+8801934567890",
+    "whatsapp": "+8801934567890",
+    "messenger": "100005555555555"
+  },
+  "Jamal": {
+    "phone": "+8801645678901",
+    "whatsapp": "+8801645678901",
+    "instagram": "jamal.insta"
+  },
+  "Sarah": {
+    "phone": "+8801756789012",
+    "messenger": "100007777777777",
+    "instagram": "sarah_photography"
+  }
+}

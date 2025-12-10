@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS V55 - Voice Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .voice-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #commandInput {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #commandInput:focus {
+            border-color: #764ba2;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .status-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .status-box.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-box.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-box.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .status-box.hidden {
+            display: none;
+        }
+
+        .examples {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .examples h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .examples ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .examples li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .examples li:before {
+            content: "→ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .listening {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .controls .btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .voice-input {
+                flex-direction: column;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 JARVIS V55</h1>
+        <p class="subtitle">Your Termux Voice Assistant</p>
+
+        <div class="voice-input">
+            <input type="text" id="commandInput" placeholder="Enter command or use voice..." />
+            <button class="btn btn-primary" id="voiceBtn">🎤 Voice</button>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-secondary" id="sendBtn">Send Command</button>
+            <button class="btn btn-secondary" id="reloadBtn">Reload Contacts</button>
+        </div>
+
+        <div id="statusBox" class="status-box hidden">
+            Ready
+        </div>
+
+        <div class="examples">
+            <h3>📝 Command Examples</h3>
+            <ul>
+                <li><strong>WhatsApp:</strong> "open nafis chat in whatsapp"</li>
+                <li><strong>Messenger:</strong> "send message to sara on messenger"</li>
+                <li><strong>Call:</strong> "call ahmed"</li>
+                <li><strong>Instagram:</strong> "open jamal profile on instagram"</li>
+                <li><strong>Time:</strong> "what time is it"</li>
+                <li><strong>Battery:</strong> "check battery"</li>
+                <li><strong>Volume:</strong> "volume up" / "volume down"</li>
+                <li><strong>Search:</strong> "search for termux commands"</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const commandInput = document.getElementById('commandInput');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const sendBtn = document.getElementById('sendBtn');
+        const reloadBtn = document.getElementById('reloadBtn');
+        const statusBox = document.getElementById('statusBox');
+
+        let recognition = null;
+
+        // Initialize speech recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = function() {
+                voiceBtn.textContent = '🔴 Listening...';
+                voiceBtn.classList.add('listening');
+                showStatus('Listening...', 'info');
+            };
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                commandInput.value = transcript;
+                showStatus('Recognized: ' + transcript, 'success');
+                
+                // Automatically send the command
+                setTimeout(() => sendCommand(), 500);
+            };
+
+            recognition.onerror = function(event) {
+                voiceBtn.textContent = '🎤 Voice';
+                voiceBtn.classList.remove('listening');
+                showStatus('Error: ' + event.error, 'error');
+            };
+
+            recognition.onend = function() {
+                voiceBtn.textContent = '🎤 Voice';
+                voiceBtn.classList.remove('listening');
+            };
+        } else {
+            voiceBtn.disabled = true;
+            voiceBtn.textContent = '🎤 Not Supported';
+        }
+
+        // Voice button click
+        voiceBtn.addEventListener('click', function() {
+            if (recognition) {
+                recognition.start();
+            }
+        });
+
+        // Send button click
+        sendBtn.addEventListener('click', sendCommand);
+
+        // Enter key in input
+        commandInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendCommand();
+            }
+        });
+
+        // Reload contacts button
+        reloadBtn.addEventListener('click', reloadContacts);
+
+        function showStatus(message, type) {
+            statusBox.textContent = message;
+            statusBox.className = 'status-box ' + type;
+        }
+
+        function sendCommand() {
+            const command = commandInput.value.trim();
+            
+            if (!command) {
+                showStatus('Please enter a command', 'error');
+                return;
+            }
+
+            showStatus('Processing command...', 'info');
+            sendBtn.disabled = true;
+
+            fetch('/api/command', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ command: command })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showStatus('✓ ' + data.message, 'success');
+                } else {
+                    showStatus('✗ ' + data.message, 'error');
+                }
+                sendBtn.disabled = false;
+            })
+            .catch(error => {
+                showStatus('Error: ' + error.message, 'error');
+                sendBtn.disabled = false;
+            });
+        }
+
+        function reloadContacts() {
+            showStatus('Reloading contacts...', 'info');
+            reloadBtn.disabled = true;
+
+            fetch('/api/reload-contacts', {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showStatus(`✓ ${data.message}`, 'success');
+                } else {
+                    showStatus('✗ ' + data.message, 'error');
+                }
+                reloadBtn.disabled = false;
+            })
+            .catch(error => {
+                showStatus('Error: ' + error.message, 'error');
+                reloadBtn.disabled = false;
+            });
+        }
+
+        // Initial status
+        showStatus('Ready to assist you! 🚀', 'info');
+    </script>
+</body>
+</html>
