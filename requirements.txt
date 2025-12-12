@@ -1,0 +1,18 @@
+# Voice Handler Requirements
+# This project runs primarily on Termux with no external Python dependencies
+# The following are optional for development and testing
+
+# TUI Dashboard
+rich>=13.0.0
+
+# Testing
+pytest>=6.0
+pytest-cov>=2.12.0
+
+# Code Quality
+flake8>=3.9.0
+black>=21.0
+mypy>=0.910
+
+# Documentation
+sphinx>=4.0
