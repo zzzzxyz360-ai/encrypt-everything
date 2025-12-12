@@ -1,0 +1,56 @@
+# Gradle
+.gradle
+build/
+*.apk
+*.aar
+
+# Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# Build artifacts
+bin/
+gen/
+out/
+
+# Kotlin
+*.kt.bak
+.kotlin/
+
+# Local properties
+local.properties
+
+# Signing files
+*.jks
+*.keystore
+
+# Environment files
+.env
+.env.local
+
+# IDE
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache/
+
+# Test coverage
+coverage/
+*.coverage
+
+# Node modules (if using React Native or similar)
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
