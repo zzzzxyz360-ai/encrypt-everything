@@ -1,0 +1,22 @@
+{
+  "coordinates": {
+    "whatsapp": {
+      "send": [500, 600]
+    },
+    "messenger": {
+      "send": [500, 600]
+    },
+    "youtube": {
+      "first_result": [400, 300]
+    },
+    "instagram": {
+      "first_result": [400, 300]
+    },
+    "facebook": {
+      "first_result": [400, 300]
+    },
+    "google": {
+      "first_result": [400, 300]
+    }
+  }
+}
