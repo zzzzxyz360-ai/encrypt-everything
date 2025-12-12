@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis Assistant</string>
+    <string name="accessibility_service_description">Jarvis Accessibility Service provides hands-free interaction and automation capabilities for the assistant.</string>
+</resources>
