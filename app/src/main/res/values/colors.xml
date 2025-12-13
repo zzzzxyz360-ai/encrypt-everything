@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_cyan">#00BCD4</color>
+    <color name="brand_purple">#7C4DFF</color>
+
+    <color name="colorPrimary">@color/brand_cyan</color>
+    <color name="colorPrimaryDark">#0097A7</color>
+    <color name="colorAccent">@color/brand_purple</color>
+
+    <color name="ic_launcher_background">@color/brand_cyan</color>
+</resources>
