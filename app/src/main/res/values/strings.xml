@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis Assistant</string>
+
+    <string name="permission_record_audio_desc">Used for voice input and voice commands.</string>
+    <string name="permission_read_contacts_desc">Used to access contacts for calling/messaging features.</string>
+    <string name="permission_get_accounts_desc">Used for Google account selection and Gmail API authentication.</string>
+    <string name="permission_system_alert_window_desc">Used to display the assistant overlay UI on top of other apps.</string>
+    <string name="permission_ignore_battery_optimizations_desc">Used to keep assistant services running reliably in the background.</string>
+    <string name="permission_wake_lock_desc">Used to keep the device awake while processing voice commands.</string>
+    <string name="permission_schedule_exact_alarm_desc">Used to schedule exact reminders and timed actions.</string>
+    <string name="permission_access_network_state_desc">Used to detect connectivity changes.</string>
+    <string name="permission_internet_desc">Used for API calls and cloud services.</string>
+    <string name="permission_modify_audio_settings_desc">Used to control audio/volume for playback and voice output.</string>
+</resources>
