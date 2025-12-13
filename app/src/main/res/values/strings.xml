@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voice Control</string>
+    <string name="accessibility_service_name">Voice Control Service</string>
+
+    <!-- Main Activity Strings -->
+    <string name="welcome_title">Voice Control App</string>
+    <string name="welcome_description">Control your apps using voice commands</string>
+    <string name="enable_accessibility">Enable Accessibility Service</string>
+    <string name="status_enabled">Service Enabled</string>
+    <string name="status_disabled">Service Disabled</string>
+    <string name="start_listening">Start Listening</string>
+    <string name="stop_listening">Stop Listening</string>
+    <string name="settings">Settings</string>
+
+    <!-- Confirmation Dialog Strings -->
+    <string name="confirm_action_title">Confirm Action</string>
+    <string name="confirm_action_message">Do you want to perform this action?</string>
+    <string name="button_confirm">Confirm</string>
+    <string name="button_cancel">Cancel</string>
+    <string name="action_confirmed">Action confirmed</string>
+    <string name="action_cancelled">Action cancelled</string>
+
+    <!-- Macro Execution Strings -->
+    <string name="opening_app">Opening %s</string>
+    <string name="sending_message">Sending message to %s</string>
+    <string name="opening_contacts">Opening contacts</string>
+    <string name="macro_started">Macro execution started</string>
+    <string name="macro_completed">Macro execution completed</string>
+    <string name="macro_error">Error executing macro</string>
+
+    <!-- Setup Guide Strings -->
+    <string name="setup_guide_title">Setup Guide</string>
+    <string name="setup_step_1">Step 1: Enable Accessibility Service</string>
+    <string name="setup_step_2">Step 2: Grant Permissions</string>
+    <string name="setup_step_3">Step 3: Configure Voice Commands</string>
+    <string name="setup_completed">Setup Completed Successfully</string>
+
+    <!-- Error Messages -->
+    <string name="error_microphone">Microphone permission required</string>
+    <string name="error_contacts">Contacts permission required</string>
+    <string name="error_accessibility">Accessibility Service not enabled</string>
+    <string name="error_unknown">Unknown error occurred</string>
+
+    <!-- Voice Recognition Strings -->
+    <string name="listening">Listening...</string>
+    <string name="speech_not_recognized">Speech not recognized</string>
+    <string name="network_error">Network error occurred</string>
+</resources>

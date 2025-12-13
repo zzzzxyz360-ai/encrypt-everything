@@ -1,0 +1,66 @@
+# Gradle
+.gradle/
+build/
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+*.jar
+*.jks
+*.keystore
+
+# Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+local.properties
+*.jks
+*.keystore
+
+# Build artifacts
+app/build/
+*/build/
+*.log
+
+# Compiled files
+*.class
+*.o
+*.so
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project files
+out/
+.cxx/
+.externalNativeBuild/
+
+# Environment
+.env
+.env.local
+*.jks
+keystore.properties
+
+# Test coverage
+coverage/
+*.ec
+*.em
+
+# Kotlin
+.kotlin/
+kotlin-build/
+
+# Room database files
+*.db
+*.db-journal
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
