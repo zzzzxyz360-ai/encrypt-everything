@@ -1,0 +1,125 @@
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Gradle
+.gradle/
+build/
+**/build/
+gradle/
+.gradletasknamecache
+
+# Kotlin
+out/
+
+# Local configs
+local.properties
+
+# Android
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.jar
+*.so
+*.aar
+dist/
+bin/
+gen/
+release/
+.classpath
+.project
+.settings/
+.externalNativeBuild/
+.cxx/
+.navigation/
+captures/
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# Keystore files
+*.jks
+*.keystore
+
+# Google Services
+google-services.json
+
+# Freeline
+freeline.py
+freeline/
+freeline_project_description.json
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+fastlane/readme.md
+
+# Version control
+vcs.xml
+
+# Lint
+lint/intermediates/
+lint/generated/
+lint/outputs/
+lint/tmp/
+
+# Android Profiling
+*.hprof
+
+# Backup files
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Proguard
+proguard/
+
+# Misc
+.cache/
+.pytest_cache/
+.tmp/
+temp/
