@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Jarvis App</string>
+    <string name="app_name_debug">Jarvis App (Debug)</string>
+    
+    <!-- Service Names -->
+    <string name="service_accessibility_name">Jarvis Accessibility Service</string>
+    <string name="service_keepalive_name">Jarvis KeepAlive Service</string>
+    
+    <!-- Notification Channels -->
+    <string name="notification_channel_service_name">Jarvis Service</string>
+    <string name="notification_channel_service_description">Jarvis background services and notifications</string>
+    
+    <!-- Status Messages -->
+    <string name="status_initializing">Initializing…</string>
+    <string name="status_running">Running</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_error">Error</string>
+    
+    <!-- Error Messages -->
+    <string name="error_service_init_failed">Service initialization failed</string>
+    <string name="error_permission_denied">Permission denied</string>
+    <string name="error_accessibility_service_not_enabled">Accessibility service not enabled</string>
+    <string name="error_coordinator_init_failed">Coordinator initialization failed</string>
+    
+    <!-- Health Check Messages -->
+    <string name="health_check_all">All components healthy</string>
+    <string name="health_check_issues">Health issues detected</string>
+    <string name="health_check_accessibility">Accessibility service: %s</string>
+    <string name="health_check_launcher">App launcher: %s</string>
+    <string name="health_check_brain">Brain manager: %s</string>
+    <string name="health_check_selfhealer">Self healer: %s</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Jarvis Settings</string>
+    <string name="settings_accessibility">Accessibility Service</string>
+    <string name="settings_auto_start">Auto-start Services</string>
+    <string name="settings_crash_reporting">Crash Reporting</string>
+    <string name="settings_analytics">Analytics</string>
+    
+    <!-- Permissions -->
+    <string name="permission_accessibility_title">Accessibility Service Permission</string>
+    <string name="permission_accessibility_description">Jarvis needs accessibility permission to perform automated gestures and UI interactions.</string>
+    <string name="permission_overlay_title">Overlay Permission</string>
+    <string name="permission_overlay_description">Jarvis needs overlay permission to display status indicators and interact with other apps.</string>
+    <string name="permission_storage_title">Storage Permission</string>
+    <string name="permission_storage_description">Jarvis needs storage permission to save logs and configuration data.</string>
+    
+    <!-- Actions -->
+    <string name="action_enable">Enable</string>
+    <string name="action_disable">Disable</string>
+    <string name="action_restart">Restart</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_view_logs">View Logs</string>
+    <string name="action_run_health_check">Run Health Check</string>
+    
+    <!-- Test Strings -->
+    <string name="test_coordinate_validation">Coordinate validation test</string>
+    <string name="test_fuzzy_matching">Fuzzy matching test</string>
+    <string name="test_gesture_simulation">Gesture simulation test</string>
+    <string name="test_recovery_scenarios">Recovery scenarios test</string>
+    <string name="test_integration_workflow">Integration workflow test</string>
+</resources>
