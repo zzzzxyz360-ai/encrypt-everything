@@ -1,0 +1,293 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'kotlin-kapt'
+    id 'kotlin-parcelize'
+    id 'androidx.navigation.safeargs.kotlin'
+}
+
+android {
+    namespace 'com.jarvis.app'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.jarvis.app"
+        minSdk 24
+        targetSdk 33
+        versionCode 1
+        versionName "1.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        
+        // Enable resource shrinking and obfuscation
+        shrinkResources true
+        minifyEnabled true
+        
+        // Add ProGuard rules
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+            minifyEnabled false
+            
+            // Enhanced debugging for debug builds
+            manifestPlaceholders = [
+                appName: "@string/app_name_debug"
+            ]
+        }
+        
+        release {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            
+            // Release signing configuration
+            signingConfig signingConfigs.debug // Replace with release config for production
+        }
+        
+        staging {
+            initWith debug
+            applicationIdSuffix ".staging"
+            versionNameSuffix "-staging"
+        }
+    }
+    
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+        
+        // Enable incremental compilation
+        incremental true
+    }
+    
+    kotlinOptions {
+        jvmTarget = '1.8'
+        
+        // Enable additional Kotlin compiler features
+        freeCompilerArgs += [
+            '-opt-in=androidx.compose.ui.ExperimentalComposeUiApi',
+            '-opt-in=androidx.compose.material3.ExperimentalMaterial3Api'
+        ]
+    }
+    
+    buildFeatures {
+        compose true
+        viewBinding true
+        dataBinding true
+        buildConfig true
+    }
+    
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.4.0'
+    }
+    
+    packagingOptions {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+    
+    // Test configurations
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+        }
+        animationsDisabled = true
+    }
+    
+    // Linting
+    lintOptions {
+        abortOnError false
+        checkReleaseBuilds false
+        disable 'InvalidPackage', 'UnusedResources'
+    }
+}
+
+dependencies {
+    // Kotlin
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
+    
+    // AndroidX Core
+    implementation 'androidx.core:core-ktx:1.10.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.1'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.6.1'
+    implementation 'androidx.lifecycle:lifecycle-common-java8:2.6.1'
+    
+    // AndroidX AppCompat
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.0'
+    implementation 'androidx.fragment:fragment-ktx:1.6.0'
+    implementation 'androidx.activity:activity-ktx:1.7.2'
+    
+    // Navigation Component
+    implementation 'androidx.navigation:navigation-fragment-ktx:2.6.0'
+    implementation 'androidx.navigation:navigation-ui-ktx:2.6.0'
+    
+    // Room Database
+    implementation 'androidx.room:room-runtime:2.5.0'
+    implementation 'androidx.room:room-ktx:2.5.0'
+    kapt 'androidx.room:room-compiler:2.5.0'
+    
+    // WorkManager for background tasks
+    implementation 'androidx.work:work-runtime-ktx:2.8.1'
+    
+    // ViewModel and LiveData
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1'
+    
+    // Compose
+    implementation platform('androidx.compose:compose-bom:2023.01.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    
+    // Accessibility
+    implementation 'androidx.core:core-ktx:1.10.1'
+    
+    // Testing - AndroidX Test
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+    androidTestImplementation platform('androidx.compose:compose-bom:2023.01.00')
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+    
+    // Testing - Unit Tests
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'androidx.test:core:1.5.0'
+    testImplementation 'androidx.test:runner:1.5.2'
+    testImplementation 'androidx.test:rules:1.5.0'
+    
+    // Testing - Coroutines
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.4'
+    androidTestImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.4'
+    
+    // Testing - Mocking
+    testImplementation 'org.mockito:mockito-core:5.1.1'
+    testImplementation 'org.mockito:mockito-inline:5.2.0'
+    testImplementation 'org.mockito:mockito-kotlin:4.1.0'
+    androidTestImplementation 'org.mockito:mockito-android:5.1.1'
+    
+    // Testing - Robolectric
+    testImplementation 'org.robolectric:robolectric:4.10.3'
+    testImplementation 'androidx.test:core:1.5.0'
+    
+    // Testing - Hamcrest matchers
+    testImplementation 'org.hamcrest:hamcrest:2.2'
+    testImplementation 'org.hamcrest:hamcrest-library:2.2'
+    
+    // Testing - JSON
+    implementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    
+    // Testing - MockWebServer for integration tests
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.11.0'
+    
+    // Hilt for Dependency Injection (optional)
+    implementation 'com.google.dagger:hilt-android:2.45'
+    kapt 'com.google.dagger:hilt-compiler:2.45'
+    
+    // Retrofit for network operations (if needed)
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.11.0'
+    
+    // Glide for image loading (if needed)
+    implementation 'com.github.bumptech.glide:glide:4.15.1'
+    kapt 'com.github.bumptech.glide:compiler:4.15.1'
+    
+    // AndroidX Preference
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+    
+    // Security - Encrypted SharedPreferences
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+    
+    // Permission handling
+    implementation 'pub.devrel:easypermissions:3.0.0'
+    
+    // Material Design
+    implementation 'com.google.android.material:material:1.9.0'
+    
+    // Splash Screen API
+    implementation 'androidx.core:core-splashscreen:1.0.0'
+    
+    // Biometric authentication
+    implementation 'androidx.biometric:biometric:1.1.0'
+    
+    // Crash reporting (optional)
+    implementation 'com.google.firebase:firebase-crashlytics:18.3.2'
+    implementation 'com.google.firebase:firebase-analytics:21.3.0'
+    
+    // Notification channels and permissions
+    implementation 'androidx.core:core-ktx:1.10.1'
+}
+
+// Room schema export (for database migrations)
+kapt {
+    arguments {
+        arg("room.schemaLocation", "$projectDir/schemas")
+    }
+}
+
+// Configure ProGuard
+android.buildTypes.each { buildType ->
+    buildType.buildConfigField "String", "BUILD_TIME", "\"${new Date().format('yyyy-MM-dd HH:mm:ss')}\""
+    buildType.buildConfigField "boolean", "ENABLE_CRASH_REPORTING", "true"
+}
+
+// Custom task to run unit tests
+task unitTests(type: Test) {
+    testLogging.showStandardStreams = true
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+    useJUnit()
+}
+
+// Custom task to run integration tests
+task integrationTests(type: Test) {
+    testLogging.showStandardStreams = true
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+    useTestNG() {
+        parallel = 'methods'
+        threadCount = 1
+    }
+}
+
+// Custom task to run all tests
+task allTests {
+    dependsOn unitTests, integrationTests
+}
+
+// Task to generate test coverage report
+task jacocoTestReport(type: JacocoReport, dependsOn: ['testDebugUnitTest', 'createDebugCoverageReport']) {
+    def fileFilter = ['**/R.class', '**/R$*.class', '**/BuildConfig.*', '**/Manifest*.*', '**/*Test*.*', 'android/**/*.*']
+    def debugTree = fileTree(dir: "${buildDir}/intermediates/javac/debug/classes", excludes: fileFilter)
+    def mainSrc = "${project.projectDir}/src/main/java"
+    
+    reports {
+        html.destination "${buildDir}/reports/jacoco"
+        xml.enabled false
+        csv.enabled false
+    }
+    
+    sourceDirectories = files([mainSrc])
+    classDirectories = files([debugTree])
+    executionData = fileTree(dir: "$buildDir", includes: [
+        "jacoco/testDebugUnitTest.exec"
+    ])
+}
