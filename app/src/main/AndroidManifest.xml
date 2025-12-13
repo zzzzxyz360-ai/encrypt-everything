@@ -25,7 +25,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/Theme.AppCompat">
+        android:theme="@style/Theme.JarvisAssistant">
 
         <!-- Main Activity -->
         <activity
@@ -40,7 +40,7 @@
 
         <!-- Jarvis Accessibility Service -->
         <service
-            android:name=".services.JarvisAccessibilityService"
+            android:name="com.jarvis.core.JarvisAccessibilityService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="true">
             <intent-filter>
@@ -53,20 +53,20 @@
 
         <!-- KeepAlive Foreground Service -->
         <service
-            android:name=".services.KeepAliveService"
+            android:name="com.jarvis.core.KeepAlive"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
         <!-- Overlay Service -->
         <service
-            android:name=".services.OverlayService"
+            android:name="com.jarvis.ui.OverlayService"
             android:enabled="true"
             android:exported="false" />
 
         <!-- Boot Completed Receiver -->
         <receiver
-            android:name=".receivers.BootCompletedReceiver"
+            android:name="com.jarvis.assistant.receivers.BootCompletedReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -76,7 +76,7 @@
 
         <!-- Package Replaced Receiver -->
         <receiver
-            android:name=".receivers.PackageReplacedReceiver"
+            android:name="com.jarvis.assistant.receivers.PackageReplacedReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
